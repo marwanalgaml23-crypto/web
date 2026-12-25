@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عالم هندسة البرمجيات</title>
+<meta name="description" content="مرجع متكامل لهندسة البرمجيات: تخصصات ولغات ومشاريع ومقالات وأدوات للمطورين.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--card:#0f1626;--tx:#eef3ff;--mu:#93a1bd;--bl:#2f7bff;--cy:#22d3ee;--ln:#ffffff17}
+.light{--bg:#f5f7fc;--card:#fff;--tx:#0b1220;--mu:#56627a;--ln:#0b122018}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;overflow-x:hidden;transition:.4s}
+nav{position:fixed;top:0;inset-inline:0;z-index:9;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:10px 5%;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+nav b{margin-inline-end:auto;color:var(--bl);font-size:1.2rem}nav a{color:var(--mu);text-decoration:none;font-size:.9rem}nav a:hover{color:var(--cy)}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--card);color:var(--tx);padding:6px 16px;border-radius:10px;text-decoration:none;transition:.25s}
+button:hover,.btn:hover{border-color:var(--bl);transform:translateY(-2px)}.pri{background:linear-gradient(90deg,var(--bl),#1553d6);color:#fff}
+header{min-height:100vh;display:grid;place-content:center;text-align:center;padding:90px 5% 40px;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.6}
+h1{font-size:clamp(2rem,6vw,4rem);font-weight:800;background:linear-gradient(90deg,var(--tx),var(--bl),var(--cy),var(--tx));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:g 8s linear infinite}
+@keyframes g{to{background-position:300%}}@keyframes up{from{opacity:0;transform:translateY(30px)}}
+header>*{animation:up .9s both}header h1{animation:up .9s both,g 8s linear infinite}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+section{padding:60px 5%;max-width:1200px;margin:auto}h2{font-size:1.8rem;margin-bottom:18px;text-align:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px;transition:.35s;cursor:default}
+.card:hover{transform:translateY(-6px);border-color:var(--bl);box-shadow:0 12px 35px #2f7bff33}
+.click{cursor:pointer}.card small{color:var(--mu);display:block}.num{font-size:2.4rem;font-weight:800;color:var(--cy);text-align:center}
+.rv{opacity:0;transform:translateY(35px);transition:.7s}.rv.on{opacity:1;transform:none}
+input,textarea,select{font:inherit;width:100%;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px;margin-bottom:10px}
+textarea{min-height:130px;font-family:monospace}pre{direction:ltr;text-align:left;background:#050810;color:#9fe8ff;padding:14px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+dialog{margin:auto;width:min(600px,92%);background:var(--card);color:var(--tx);border:1px solid var(--bl);border-radius:16px;padding:22px}dialog[open]{animation:up .35s}dialog::backdrop{background:#000a}
+iframe{width:100%;height:160px;background:#fff;border:0;border-radius:10px}
+footer{text-align:center;padding:30px;color:var(--mu);border-top:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+<b>&lt;SE/&gt;</b>
+<a href="#fields" data-en="Specialties">التخصصات</a><a href="#langs" data-en="Languages">اللغات</a><a href="#projects" data-en="Projects">المشاريع</a><a href="#blog" data-en="Blog">المقالات</a><a href="#learn" data-en="Learning">التعلّم</a><a href="#tools" data-en="Tools">الأدوات</a><a href="#services" data-en="Services">الخدمات</a><a href="#contact" data-en="Contact">تواصل</a>
+<button id="th" aria-label="theme">◐</button><button id="lg">EN</button>
+</nav>
+<header>
+<canvas id="cv"></canvas>
+<h1 data-en="The world of software engineering starts here">عالم هندسة البرمجيات يبدأ من هنا</h1>
+<p data-en="Your reference for building modern, secure and scalable systems.">مرجعك لبناء أنظمة حديثة وآمنة وقابلة للتوسع.</p>
+<div class="row"><a class="btn pri" href="#services" data-en="Services">استكشف الخدمات</a><a class="btn" href="#projects" data-en="Projects">المشاريع</a><a class="btn" href="#blog" data-en="Articles">المقالات</a></div>
+<pre id="type" style="min-height:52px;min-width:min(420px,90vw)"></pre>
+</header>
+
+<section class="grid" id="stats"></section>
+<section id="fields"><h2 data-en="Specialties">تخصصات هندسة البرمجيات</h2><div class="grid" id="f"></div></section>
+<section id="langs"><h2 data-en="Programming Languages">لغات البرمجة</h2><div class="grid" id="l"></div></section>
+<section id="projects"><h2 data-en="Sample Projects">نماذج مشاريع</h2><div class="row" id="pf"></div><div class="grid" id="p"></div></section>
+<section id="blog"><h2 data-en="Tech Blog">المقالات التقنية</h2><input id="q" placeholder="ابحث / Search..."><select id="lv"><option value="">كل المستويات</option><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select><div class="grid" id="b"></div></section>
+<section id="learn"><h2 data-en="Learning Paths">مسارات التعلّم</h2><p style="text-align:center" id="prog"></p><div class="grid" id="path"></div></section>
+<section id="tools"><h2 data-en="Developer Tools">أدوات المطورين</h2>
+<div class="grid">
+<div class="card"><h3>JSON Formatter / Validator</h3><textarea id="js" dir="ltr">{"name":"SE","ok":true}</textarea><button id="jb">Format</button><pre id="jo"></pre></div>
+<div class="card"><h3>Regex Tester</h3><input id="rx" dir="ltr" value="\d+"><textarea id="rt" dir="ltr">v2 build 145</textarea><pre id="ro"></pre></div>
+<div class="card"><h3>HTML/CSS Playground</h3><textarea id="pg" dir="ltr"><h2 style="color:#2f7bff">Hello!</h2></textarea><iframe id="fr" sandbox title="preview"></iframe></div>
+<div class="card"><h3>Color Palette</h3><button id="cb">Generate</button><div id="pal" class="row"></div></div>
+</div></section>
+<section id="services"><h2 data-en="Services">خدماتنا</h2><div class="grid" id="s"></div></section>
+<section id="contact" style="max-width:600px"><h2 data-en="Contact Us">تواصل معنا</h2>
+<form id="cf"><input name="name" required placeholder="الاسم / Name"><input name="email" type="email" required placeholder="البريد / Email"><textarea name="msg" required placeholder="رسالتك / Message"></textarea><button class="pri">إرسال / Send</button><p id="ok" role="status"></p></form></section>
+<footer>© 2026 Software Engineering Hub</footer>
+<dialog id="d"><div id="dc"></div><form method="dialog"><button>✕</button></form></dialog>
+
+<script>
+const $=s=>document.querySelector(s),
+store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}},
+esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),
+card=(t,d,cls='')=>`<div class="card rv ${cls}"><h3>${t}</h3><small>${d}</small></div>`,
+show=h=>{$('#dc').innerHTML=h;$('#d').showModal()};
+
+const F=[['Software Development','دورة بناء البرمجيات من المتطلبات حتى الصيانة','Git, Agile, Jira'],['System Design & Architecture','تصميم أنظمة تتحمل الضغط وتتوسع','Load Balancer, Cache, Queues'],['Architecture Patterns','طرق تنظيم مكونات النظام','MVC, Clean, Microservices'],['Database Engineering','نمذجة البيانات والفهرسة والأداء','PostgreSQL, MongoDB, Redis'],['API Development','تصميم واجهات للتكامل بين الأنظمة','REST, GraphQL, OpenAPI'],['Backend','منطق الخادم والمصادقة والبيانات','Node.js, Django, Spring'],['Frontend','واجهات المستخدم في المتصفح','React, Vue, CSS'],['Full Stack','بناء الواجهة والخادم معًا','Next.js, Prisma'],['Mobile Apps','تطبيقات Android وiOS','Flutter, Swift, Kotlin'],['Cloud Computing','تشغيل الأنظمة على السحابة','AWS, Azure, GCP'],['DevOps','أتمتة البناء والنشر والمراقبة','Docker, Kubernetes, CI/CD'],['Cybersecurity','حماية الأنظمة والبيانات','OWASP, TLS, IAM'],['Artificial Intelligence','أنظمة تحاكي القدرات الذكية','LLMs, Agents, RAG'],['Machine Learning','نماذج تتعلم من البيانات','scikit-learn, PyTorch'],['Testing & QA','ضمان الجودة واكتشاف الأخطاء مبكرًا','Jest, Playwright, pytest'],['UI/UX Design','تجربة استخدام واضحة وسهلة','Figma, Prototyping']];
+const L=[['Python','البيانات والذكاء الاصطناعي والويب','سهلة القراءة','print("Hello")'],['JavaScript','تفاعل الويب والخوادم','تعمل في كل متصفح','console.log("Hello");'],['TypeScript','تطبيقات ويب كبيرة','أنواع ثابتة','const x: string = "Hello";'],['Java','أنظمة المؤسسات','قابلية النقل','System.out.println("Hello");'],['C++','الألعاب والأنظمة','أداء عالٍ','std::cout << "Hello";'],['C#','تطبيقات .NET والألعاب','أدوات قوية','Console.WriteLine("Hello");'],['PHP','مواقع الويب','استضافة سهلة','<?php echo "Hello";'],['Go','الخدمات السحابية','تزامن بسيط','fmt.Println("Hello")'],['Rust','برمجة الأنظمة','أمان الذاكرة','println!("Hello");'],['Swift','تطبيقات Apple','صياغة حديثة','print("Hello")'],['Kotlin','تطبيقات Android','أمان من null','println("Hello")'],['SQL','قواعد البيانات العلائقية','لغة استعلام تصريحية','SELECT \'Hello\';']];
+const P=[['ويب','منصة شركات','Next.js, PostgreSQL'],['موبايل','تطبيق حجوزات','Flutter, Firebase'],['إدارة','نظام ERP مصغر','Django, Vue'],['ذكاء اصطناعي','مساعد دعم فني','Python, RAG'],['بيانات','لوحة تحليلات','SQL, Redis'],['متجر','متجر إلكتروني','Node.js, Stripe'],['أتمتة','خط نشر آلي','Docker, GitHub Actions']];
+const B=[['مبادئ SOLID ببساطة','متوسط','خمسة مبادئ: مسؤولية واحدة، مفتوح للتوسعة ومغلق للتعديل، استبدال Liskov، فصل الواجهات، وعكس الاعتماديات.'],['البحث الثنائي Binary Search','مبتدئ','في قائمة مرتبة، قارن بالعنصر الأوسط ثم تخلص من نصف القائمة. التعقيد O(log n).'],['Monolith أم Microservices؟','متقدم','ابدأ بتطبيق واحد منظم في وحدات، وافصل الخدمات عندما يفرض الفريق أو الحمل ذلك.'],['أساسيات أمان الويب','متوسط','تحقق من المدخلات على الخادم، واستخدم استعلامات مُعامَلة، وخزّن كلمات المرور مجزأة بـ argon2 أو bcrypt.']];
+
+$('#stats').innerHTML=[[F.length,'تخصصًا'],[L.length,'لغة برمجة'],[4,'أدوات']].map(([n,t])=>`<div class="card rv"><div class="num" data-n="${n}">0</div><p style="text-align:center">${t}</p></div>`).join('');
+$('#f').innerHTML=F.map(x=>card(x[0],x[1],'click')).join('');
+$('#l').innerHTML=L.map(x=>card(x[0],x[1],'click')).join('');
+[...$('#f').children].forEach((c,i)=>c.onclick=()=>show(`<h2>${F[i][0]}</h2><p>${F[i][1]}</p><p><b>الأدوات:</b> ${F[i][2]}</p>`));
+[...$('#l').children].forEach((c,i)=>c.onclick=()=>{const[n,u,m,code]=L[i];show(`<h2>${n}</h2><p><b>الاستخدام:</b> ${u}</p><p><b>الميزة:</b> ${m}</p><pre>${esc(code)}</pre>`)});
+
+const projects=k=>{$('#p').innerHTML=P.filter(x=>!k||x[0]==k).map(x=>card(x[1],x[0]+' · '+x[2])).join('');watch()};
+['الكل',...P.map(x=>x[0])].forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>projects(i?k:'');$('#pf').append(b)});
+function blog(){const q=$('#q').value.toLowerCase(),v=$('#lv').value,r=B.filter(x=>(x[0]+x[2]).toLowerCase().includes(q)&&(!v||x[1]==v));
+$('#b').innerHTML=r.map(x=>card(x[0],x[1],'click')).join('')||'<p>لا توجد نتائج</p>';r.forEach((x,i)=>$('#b').children[i].onclick=()=>show(`<h2>${x[0]}</h2><p>${x[2]}</p>`));watch()}
+$('#q').oninput=$('#lv').onchange=blog;
+
+const paths=['أساسيات البرمجة','Git و GitHub','هياكل البيانات','قواعد البيانات','بناء API','الاختبارات والنشر'];
+function learn(){const done=store.get('done');$('#prog').textContent=`تقدمك: ${done.length} / ${paths.length}`;
+$('#path').innerHTML=paths.map((p,i)=>`<button class="card">${done.includes(i)?'✅':'⬜'} ${p}</button>`).join('');
+[...$('#path').children].forEach((b,i)=>b.onclick=()=>{store.set('done',done.includes(i)?done.filter(x=>x!=i):[...done,i]);learn()})}
+$('#s').innerHTML=['تطوير المواقع','تطبيقات الهواتف','الأنظمة الإدارية','تصميم قواعد البيانات','تطوير APIs','حلول الذكاء الاصطناعي','استشارات هندسية','اختبار وتحسين الأداء','صيانة الأنظمة'].map(s=>card(s,'من التحليل حتى التسليم')).join('');
+
+$('#jb').onclick=()=>{try{$('#jo').textContent=JSON.stringify(JSON.parse($('#js').value),null,2)}catch(e){$('#jo').textContent='❌ '+e.message}};
+const regex=()=>{try{$('#ro').textContent=($('#rt').value.match(new RegExp($('#rx').value,'g'))||['لا تطابق']).join('\n')}catch(e){$('#ro').textContent='❌ '+e.message}};
+$('#rx').oninput=$('#rt').oninput=regex;regex();
+const play=()=>$('#fr').srcdoc=$('#pg').value;$('#pg').oninput=play;play();
+$('#cb').onclick=()=>{const h=Math.random()*360;$('#pal').innerHTML=[20,35,50,65,80].map(l=>`<span style="background:hsl(${h} 80% ${l}%);padding:25px 18px;border-radius:8px" title="hsl(${h|0},80%,${l}%)"></span>`).join('')};$('#cb').click();
+
+$('#cf').onsubmit=e=>{e.preventDefault();const ok=store.set('msgs',[...store.get('msgs'),Object.fromEntries(new FormData(e.target))]);$('#ok').textContent=ok?'✅ تم حفظ رسالتك على هذا الجهاز (لم تُرسل بعد)':'❌ تعذر الحفظ';if(ok)e.target.reset()};
+$('#th').onclick=()=>document.body.classList.toggle('light');
+let en=false;document.querySelectorAll('[data-en]').forEach(e=>e.dataset.ar=e.textContent);
+$('#lg').onclick=()=>{en=!en;document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'ar';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=en?e.dataset.en:e.dataset.ar);$('#lg').textContent=en?'ع':'EN'};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target);const n=e.target.querySelector('[data-n]');if(n){let i=0;const t=setInterval(()=>{n.textContent=++i;if(i>=n.dataset.n)clearInterval(t)},60)}}));
+function watch(){document.querySelectorAll('.rv:not(.on)').forEach(e=>io.observe(e))}
+projects('');blog();learn();watch();
+
+const txt='const engineer = () => build().test().deploy();';let k=0;
+setInterval(()=>{k=(k+1)%(txt.length+25);$('#type').textContent=txt.slice(0,k)+'▌'},80);
+const c=$('#cv'),x=c.getContext('2d');let pts=[];
+const size=()=>{c.width=c.offsetWidth;c.height=c.offsetHeight;pts=Array.from({length:Math.min(80,c.width/15)},()=>[Math.random()*c.width,Math.random()*c.height,Math.random()-.5,Math.random()-.5])};
+addEventListener('resize',size);size();
+(function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle=x.strokeStyle='#2f7bff';pts.forEach((p,i)=>{p[0]+=p[2];p[1]+=p[3];if(p[0]<0||p[0]>c.width)p[2]*=-1;if(p[1]<0||p[1]>c.height)p[3]*=-1;x.beginPath();x.arc(p[0],p[1],2,0,7);x.fill();
+pts.slice(i+1).forEach(q=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<120){x.globalAlpha=1-d/120;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();x.globalAlpha=1}})});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
